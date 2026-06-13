@@ -1,0 +1,16 @@
+{% macro card(title, element_id, value, color="text-gray-800") %}
+
+<div class="bg-white rounded-xl shadow p-6 text-center">
+
+    <h2 class="text-lg font-semibold text-gray-500">
+        {{ title }}
+    </h2>
+
+    <p id="{{ element_id }}"
+       class="text-3xl mt-3 {{ color }}">
+        {{ value }}
+    </p>
+
+</div>
+
+{% endmacro %}

@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% from "components/card2.html" import card %}
+
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-6">
+    Live IoT Dashboard
+</h1>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    {% for card_data in cards %}
+
+        {{ card(
+            title=card_data.title,
+            element_id=card_data.element_id,
+            value=card_data.value,
+            color=card_data.color,
+            icon=card_data.icon
+        ) }}
+
+    {% endfor %}
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}

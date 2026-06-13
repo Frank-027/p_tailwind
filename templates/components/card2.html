@@ -1,0 +1,24 @@
+{% macro card(title, element_id, value, color="text-gray-800", icon="") %}
+
+<div class="bg-white rounded-2xl shadow-md p-6 text-center
+            border-l-4 border-blue-500
+            transition transform hover:scale-105 hover:shadow-xl duration-200">
+
+    {% if icon %}
+    <div class="text-2xl mb-2">
+        {{ icon }}
+    </div>
+    {% endif %}
+
+    <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wide">
+        {{ title }}
+    </h2>
+
+    <p id="{{ element_id }}"
+       class="text-4xl font-bold mt-3 {{ color }}">
+        {{ value }}
+    </p>
+
+</div>
+
+{% endmacro %}
